@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗地主 - 经典扑克游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏标题 -->
+        <div class="game-header">
+            <h1>斗地主</h1>
+        </div>
+
+        <!-- 底牌区域 -->
+        <div class="bottom-cards-container">
+            <div class="bottom-cards" id="bottomCards"></div>
+        </div>
+
+        <!-- 中间区域 -->
+        <div class="middle-area">
+            <!-- 左侧玩家（电脑1） -->
+            <div class="player-area left-player" id="area1">
+                <div class="player-info" id="info1">
+                    <div class="player-name">电脑1</div>
+                    <div class="player-role" id="role1"></div>
+                    <div class="player-badge" id="badge1"></div>
+                    <div class="card-count">剩余: <span id="count1">17</span>张</div>
+                </div>
+                <div class="played-cards-area left-played-area" id="played1"></div>
+                <div class="player-cards" id="cards1"></div>
+                <div class="player-action" id="action1"></div>
+            </div>
+
+            <!-- 中央区域（状态） -->
+            <div class="center-area">
+                <div class="game-status" id="gameStatus">准备开始</div>
+            </div>
+
+            <!-- 右侧玩家（电脑2） -->
+            <div class="player-area right-player" id="area2">
+                <div class="player-info" id="info2">
+                    <div class="player-name">电脑2</div>
+                    <div class="player-role" id="role2"></div>
+                    <div class="player-badge" id="badge2"></div>
+                    <div class="card-count">剩余: <span id="count2">17</span>张</div>
+                </div>
+                <div class="played-cards-area right-played-area" id="played2"></div>
+                <div class="player-cards" id="cards2"></div>
+                <div class="player-action" id="action2"></div>
+            </div>
+        </div>
+
+        <!-- 底部玩家（玩家） -->
+        <div class="player-area bottom-player" id="area0">
+            <div class="player-info" id="info0">
+                <div class="player-name">玩家</div>
+                <div class="player-role" id="role0"></div>
+                <div class="player-badge" id="badge0"></div>
+                <div class="card-count">剩余: <span id="count0">17</span>张</div>
+            </div>
+            <div class="player-action" id="action0"></div>
+            <div class="played-cards-area" id="played0"></div>
+            <div class="player-cards" id="cards0"></div>
+            <div class="action-buttons" id="actionButtons">
+                <button class="btn" id="btnCall">叫地主</button>
+                <button class="btn" id="btnNotCall">不叫</button>
+                <button class="btn" id="btnDouble">加倍</button>
+                <button class="btn" id="btnPlay">出牌</button>
+                <button class="btn" id="btnPass">不出</button>
+                <button class="btn" id="btnHint">提示</button>
+            </div>
+        </div>
+
+        <!-- 游戏结束弹窗 -->
+        <div class="modal" id="gameOverModal" style="display: none;">
+            <div class="modal-content">
+                <h2 id="gameOverTitle">游戏结束</h2>
+                <p id="gameOverMessage"></p>
+                <div class="score-info">
+                    <p class="current-score">本局积分: <span id="currentScore">0</span></p>
+                    <p class="total-score">累计积分: <span id="totalScore">0</span></p>
+                </div>
+                <button class="btn primary" id="btnRestart">再来一局</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/cards.js"></script>
+    <script src="js/gameLogic.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

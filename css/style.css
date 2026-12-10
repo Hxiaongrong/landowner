@@ -1,0 +1,625 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #1a5f2a 0%, #0d3d1a 100%);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 游戏标题 */
+.game-header {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.game-header h1 {
+    color: #ffd700;
+    font-size: 28px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.game-info {
+    display: flex;
+    gap: 20px;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* 底牌容器 - 屏幕上方中间 */
+.bottom-cards-container {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+}
+
+/* 底牌 */
+.bottom-cards {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    min-height: 80px;
+}
+
+/* 玩家区域 */
+.player-area {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    position: relative;
+}
+
+.player-info {
+    text-align: center;
+    color: #fff;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    min-width: 100px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+}
+
+/* 当前行动玩家高亮 */
+.player-info.active {
+    border-color: #ffd700;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.7), 0 0 32px rgba(255, 215, 0, 0.3);
+    animation: pulse-glow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+    from { box-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
+    to   { box-shadow: 0 0 22px rgba(255, 215, 0, 0.95), 0 0 40px rgba(255, 215, 0, 0.4); }
+}
+
+/* 叫地主/加倍徽章 */
+.player-badge {
+    min-height: 22px;
+    margin: 4px 0 2px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+.player-badge:not(:empty) {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    animation: badge-pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.player-badge.badge-call {
+    background: rgba(255, 215, 0, 0.2);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+}
+
+.player-badge.badge-double {
+    background: rgba(255, 80, 50, 0.2);
+    border: 1px solid #ff5032;
+    color: #ff6b4a;
+}
+
+.player-badge.badge-pass {
+    background: rgba(150, 150, 150, 0.15);
+    border: 1px solid #888;
+    color: #aaa;
+}
+
+@keyframes badge-pop {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.player-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.player-role {
+    font-size: 18px;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+.card-count {
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* 中间区域 */
+.middle-area {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+.center-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.game-status {
+    color: #ffd700;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.left-player {
+    flex-direction: column;
+    width: 140px;
+    gap: 10px;
+}
+
+.right-player {
+    flex-direction: column;
+    width: 140px;
+    gap: 10px;
+}
+
+/* 出牌区域 */
+.play-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.played-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 200px;
+}
+
+.played-cards-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 150px;
+    min-height: 100px;
+}
+
+/* 每个玩家的出牌区 */
+.left-played-area {
+    position: relative;
+    left: 80px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-width: 150px;
+    min-height: 100px;
+}
+
+.right-played-area {
+    position: relative;
+    right: 80px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-width: 150px;
+    min-height: 100px;
+}
+
+.bottom-player .played-cards-area {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+/* 底部玩家 */
+.bottom-player {
+    flex-direction: column;
+    height: 250px;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.player-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* 扑克牌样式 */
+.card {
+    width: 70px;
+    height: 100px;
+    background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    border: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.card.selected {
+    transform: translateY(-15px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.card.red {
+    color: #e74c3c;
+}
+
+.card.black {
+    color: #2c3e50;
+}
+
+.card-corner {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.card-corner.bottom {
+    transform: rotate(180deg);
+}
+
+.card-center {
+    font-size: 28px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 大小王 */
+.card.joker-small {
+    background: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.card.joker-small .card-center {
+    font-size: 20px;
+    color: #2e7d32;
+}
+
+.card.joker-big {
+    background: linear-gradient(145deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.card.joker-big .card-center {
+    font-size: 20px;
+    color: #e65100;
+}
+
+/* 背面牌 */
+.card.back {
+    background: linear-gradient(145deg, #1a237e 0%, #0d47a1 100%);
+    border: 2px solid #ffd700;
+}
+
+.card.back::before {
+    content: '🎴';
+    font-size: 30px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 玩家手牌堆叠 */
+#cards0 .card {
+    margin-left: -30px;
+}
+
+#cards0 .card:first-child {
+    margin-left: 0;
+}
+
+/* 电脑玩家牌（背面） */
+#cards1,
+#cards2 {
+    display: flex;
+    flex-direction: column;
+    gap: -40px;
+}
+
+#cards1 .card,
+#cards2 .card {
+    width: 40px;
+    height: 56px;
+    margin-left: 0;
+    margin-top: -40px;
+}
+
+#cards1 .card:first-child,
+#cards2 .card:first-child {
+    margin-top: 0;
+}
+
+/* 底牌 */
+#bottomCards .card {
+    width: 50px;
+    height: 100px;
+    pointer-events: none; /* 禁用鼠标事件 */
+    animation: none; /* 禁用动画 */
+}
+
+#bottomCards .card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* 操作按钮 */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(145deg, #ffd700 0%, #ffb300 100%);
+    color: #333;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn.primary {
+    background: linear-gradient(145deg, #4caf50 0%, #388e3c 100%);
+    color: #fff;
+}
+
+/* 弹窗 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #2c3e50 0%, #1a252f 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 3px solid #ffd700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    min-width: 300px;
+}
+
+.modal-content h2 {
+    color: #ffd700;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* 积分信息 */
+.score-info {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.score-info p {
+    color: #fff;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.score-info .current-score {
+    font-size: 20px;
+    color: #4caf50;
+}
+
+.score-info .total-score {
+    font-size: 20px;
+    color: #ffd700;
+}
+
+/* 动画 */
+@keyframes dealCard {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes cardPlayIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card {
+    animation: dealCard 0.3s ease-out;
+}
+
+/* 出牌区牌：弹入动画，禁用 hover 浮起 */
+.played-cards-area .card {
+    animation: cardPlayIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    cursor: default;
+}
+
+.played-cards-area .card:hover {
+    transform: none;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .card {
+        width: 50px;
+        height: 70px;
+    }
+
+    .card-corner {
+        font-size: 10px;
+    }
+
+    .card-center {
+        font-size: 20px;
+    }
+
+    #cards0 .card {
+        margin-left: -20px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+/* 地主标识 */
+.landlord-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ffd700;
+    color: #333;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* 出牌提示 */
+.play-hint {
+    position: absolute;
+    color: #ffd700;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* 玩家操作提示 */
+.player-action {
+    position: absolute;
+    color: #ffd700;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    padding: 5px 15px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    white-space: nowrap;
+    display: none;
+    z-index: 100;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.left-player .player-action {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 30px;
+}
+
+.right-player .player-action {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 30px;
+}
+
+.bottom-player .player-action {
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+}
